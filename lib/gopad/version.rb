@@ -8,5 +8,5 @@
 # Generator version: 7.17.0
 
 module Gopad
-  VERSION = '4.1.0'.freeze
+  VERSION = '4.1.1'.freeze
 end
