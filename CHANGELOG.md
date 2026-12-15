@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.2.0](https://github.com/gopad/gopad-ruby/compare/v4.1.1...v4.2.0) (2026-12-15)
+
+### Dependencies
+
+* **minor:** update dependency faraday to '~> 2.16.0' ([#264](https://github.com/gopad/gopad-ruby/issues/264)) ([bf15a5b](https://github.com/gopad/gopad-ruby/commit/bf15a5b1d92efcb0bf937f2fb6ab5462436571c5))
+* **patch:** update dependency rexml to v3.4.6 ([#262](https://github.com/gopad/gopad-ruby/issues/262)) ([63aaaf9](https://github.com/gopad/gopad-ruby/commit/63aaaf9a636df38ea6df361892536752a6c02ed0))
+* **patch:** update dependency rexml to v3.4.7 ([#263](https://github.com/gopad/gopad-ruby/issues/263)) ([511f194](https://github.com/gopad/gopad-ruby/commit/511f19440df2c2f4b5708750c84f0e4d36894112))
+
 ## [4.1.1](https://github.com/gopad/gopad-ruby/compare/v4.1.0...v4.1.1) (2026-12-07)
 
 ### Dependencies
