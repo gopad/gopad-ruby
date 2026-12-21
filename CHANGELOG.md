@@ -1,5 +1,15 @@
 # Changelog
 
+## [4.2.1](https://github.com/gopad/gopad-ruby/compare/v4.2.0...v4.2.1) (2026-12-21)
+
+* **locks:** lock file maintenance ([#268](https://github.com/gopad/gopad-ruby/issues/268)) ([a35d12b](https://github.com/gopad/gopad-ruby/commit/a35d12bd60aadfbce44560e5cf14a26eb10c73c6))
+
+### Dependencies
+
+* **mise:** update dependency prek to v0.6.2 ([#269](https://github.com/gopad/gopad-ruby/issues/269)) ([88c8a2b](https://github.com/gopad/gopad-ruby/commit/88c8a2b1f58f15371e1132918dd6d1b479743660))
+* **patch:** update dependency rexml to v3.4.8 ([#265](https://github.com/gopad/gopad-ruby/issues/265)) ([bc21f59](https://github.com/gopad/gopad-ruby/commit/bc21f59ba7287ef020633244358f62f6345bbaeb))
+* **patch:** update dependency rexml to v3.4.9 ([#266](https://github.com/gopad/gopad-ruby/issues/266)) ([5707b5f](https://github.com/gopad/gopad-ruby/commit/5707b5f473b641845925bdb8b4dceac530097ce2))
+
 ## [4.2.0](https://github.com/gopad/gopad-ruby/compare/v4.1.1...v4.2.0) (2026-12-15)
 
 ### Dependencies
