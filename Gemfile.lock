@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    gopad (4.2.1)
+    gopad (4.3.0)
       faraday (~> 2.17.0)
       faraday-multipart (~> 1.2.0)
       logger (~> 1.7.0)

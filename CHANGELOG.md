@@ -1,5 +1,16 @@
 # Changelog
 
+## [4.3.0](https://github.com/gopad/gopad-ruby/compare/v4.2.1...v4.3.0) (2026-12-28)
+
+* **locks:** lock file maintenance ([#273](https://github.com/gopad/gopad-ruby/issues/273)) ([30e1b0e](https://github.com/gopad/gopad-ruby/commit/30e1b0e602368c59ff95a05ffc8594544f70be14))
+
+### Dependencies
+
+* **minor:** update dependency faraday to '~> 2.17.0' ([#270](https://github.com/gopad/gopad-ruby/issues/270)) ([0183cd0](https://github.com/gopad/gopad-ruby/commit/0183cd0b54f881e8fb717e897559f8f4f5194249))
+* **patch:** update dependency rexml to v3.5.1 ([#267](https://github.com/gopad/gopad-ruby/issues/267)) ([0aa5de5](https://github.com/gopad/gopad-ruby/commit/0aa5de59db7ef82fd8d17b9346696ad91430403f))
+* **patch:** update dependency rexml to v3.5.2 ([#271](https://github.com/gopad/gopad-ruby/issues/271)) ([e7506f9](https://github.com/gopad/gopad-ruby/commit/e7506f90a8f9fb8287d7335c5023163c95a29fba))
+* **patch:** update dependency rexml to v3.5.3 ([#272](https://github.com/gopad/gopad-ruby/issues/272)) ([2d161f1](https://github.com/gopad/gopad-ruby/commit/2d161f1f51011493f112cc48818bcfbfd51149d1))
+
 ## [4.2.1](https://github.com/gopad/gopad-ruby/compare/v4.2.0...v4.2.1) (2026-12-21)
 
 * **locks:** lock file maintenance ([#268](https://github.com/gopad/gopad-ruby/issues/268)) ([a35d12b](https://github.com/gopad/gopad-ruby/commit/a35d12bd60aadfbce44560e5cf14a26eb10c73c6))
