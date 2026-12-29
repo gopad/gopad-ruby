@@ -14,7 +14,10 @@ require 'time'
 module Gopad
   # Model to represent user
   class User
-    attr_accessor :id, :username, :password, :email, :fullname, :profile, :admin, :active, :created_at, :updated_at, :auths
+    # A ULID
+    attr_accessor :id
+
+    attr_accessor :username, :password, :email, :fullname, :profile, :admin, :active, :created_at, :updated_at, :auths
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -134,14 +137,44 @@ module Gopad
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
-      []
+      invalid_properties = []
+      if !@id.nil? && @id.to_s.length > 26
+        invalid_properties.push('invalid value for "id", the character length must be smaller than or equal to 26.')
+      end
+
+      if !@id.nil? && @id.to_s.length < 26
+        invalid_properties.push('invalid value for "id", the character length must be great than or equal to 26.')
+      end
+
+      invalid_properties
     end
 
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      return false if !@id.nil? && @id.to_s.length > 26
+      return false if !@id.nil? && @id.to_s.length < 26
+
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] id Value to be assigned
+    def id=(id)
+      if id.nil?
+        raise ArgumentError, 'id cannot be nil'
+      end
+
+      if id.to_s.length > 26
+        raise ArgumentError, 'invalid value for "id", the character length must be smaller than or equal to 26.'
+      end
+
+      if id.to_s.length < 26
+        raise ArgumentError, 'invalid value for "id", the character length must be great than or equal to 26.'
+      end
+
+      @id = id
     end
 
     # Checks equality by comparing each attribute.

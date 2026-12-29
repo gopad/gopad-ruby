@@ -12,17 +12,16 @@ require 'date'
 require 'time'
 
 module Gopad
-  # Model to represent auth provider
-  class Provider
-    attr_accessor :name, :driver, :display, :icon
+  class ListWorkspaces200Response
+    attr_accessor :total, :limit, :offset, :workspaces
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        name: :name,
-        driver: :driver,
-        display: :display,
-        icon: :icon
+        total: :total,
+        limit: :limit,
+        offset: :offset,
+        workspaces: :workspaces
       }
     end
 
@@ -34,10 +33,10 @@ module Gopad
     # Attribute type mapping.
     def self.openapi_types
       {
-        name: :String,
-        driver: :String,
-        display: :String,
-        icon: :String
+        total: :Integer,
+        limit: :Integer,
+        offset: :Integer,
+        workspaces: :'Array<Workspace>'
       }
     end
 
@@ -51,32 +50,36 @@ module Gopad
     # @param [Hash] attributes Model attributes in the form of hash
     def initialize(attributes = {})
       unless attributes.is_a?(Hash)
-        raise ArgumentError, 'The input argument (attributes) must be a hash in `Gopad::Provider` initialize method'
+        raise ArgumentError, 'The input argument (attributes) must be a hash in `Gopad::ListWorkspaces200Response` initialize method'
       end
 
       # check to see if the attribute exists and convert string to symbol for hash key
       attributes = attributes.each_with_object({}) do |(k, v), h|
         unless self.class.attribute_map.key?(k.to_sym)
-          raise ArgumentError, "`#{k}` is not a valid attribute in `Gopad::Provider`. Please check the name to make sure it's valid. List of attributes: " + self.class.attribute_map.keys.inspect
+          raise ArgumentError, "`#{k}` is not a valid attribute in `Gopad::ListWorkspaces200Response`. Please check the name to make sure it's valid. List of attributes: " + self.class.attribute_map.keys.inspect
         end
 
         h[k.to_sym] = v
       end
 
-      if attributes.key?(:name)
-        self.name = attributes[:name]
-      end
+      self.total = if attributes.key?(:total)
+                     attributes[:total]
+                   end
 
-      if attributes.key?(:driver)
-        self.driver = attributes[:driver]
-      end
+      self.limit = if attributes.key?(:limit)
+                     attributes[:limit]
+                   end
 
-      if attributes.key?(:display)
-        self.display = attributes[:display]
-      end
+      self.offset = if attributes.key?(:offset)
+                      attributes[:offset]
+                    end
 
-      if attributes.key?(:icon)
-        self.icon = attributes[:icon]
+      if attributes.key?(:workspaces)
+        if (value = attributes[:workspaces]).is_a?(Array)
+          self.workspaces = value
+        end
+      else
+        self.workspaces = nil
       end
     end
 
@@ -84,13 +87,35 @@ module Gopad
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
-      []
+      invalid_properties = []
+      if @total.nil?
+        invalid_properties.push('invalid value for "total", total cannot be nil.')
+      end
+
+      if @limit.nil?
+        invalid_properties.push('invalid value for "limit", limit cannot be nil.')
+      end
+
+      if @offset.nil?
+        invalid_properties.push('invalid value for "offset", offset cannot be nil.')
+      end
+
+      if @workspaces.nil?
+        invalid_properties.push('invalid value for "workspaces", workspaces cannot be nil.')
+      end
+
+      invalid_properties
     end
 
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      return false if @total.nil?
+      return false if @limit.nil?
+      return false if @offset.nil?
+      return false if @workspaces.nil?
+
       true
     end
 
@@ -100,10 +125,10 @@ module Gopad
       return true if equal?(other)
 
       self.class == other.class &&
-        name == other.name &&
-        driver == other.driver &&
-        display == other.display &&
-        icon == other.icon
+        total == other.total &&
+        limit == other.limit &&
+        offset == other.offset &&
+        workspaces == other.workspaces
     end
 
     # @see the `==` method
@@ -115,7 +140,7 @@ module Gopad
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [name, driver, display, icon].hash
+      [total, limit, offset, workspaces].hash
     end
 
     # Builds the object from hash

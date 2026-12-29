@@ -12,13 +12,16 @@ require 'date'
 require 'time'
 
 module Gopad
-  class RedirectAuthRequest
-    attr_accessor :token
+  class ListDeadLetters200Response
+    attr_accessor :total, :limit, :offset, :dead_letters
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        token: :token
+        total: :total,
+        limit: :limit,
+        offset: :offset,
+        dead_letters: :dead_letters
       }
     end
 
@@ -30,7 +33,10 @@ module Gopad
     # Attribute type mapping.
     def self.openapi_types
       {
-        token: :String
+        total: :Integer,
+        limit: :Integer,
+        offset: :Integer,
+        dead_letters: :'Array<DeadLetter>'
       }
     end
 
@@ -44,21 +50,37 @@ module Gopad
     # @param [Hash] attributes Model attributes in the form of hash
     def initialize(attributes = {})
       unless attributes.is_a?(Hash)
-        raise ArgumentError, 'The input argument (attributes) must be a hash in `Gopad::RedirectAuthRequest` initialize method'
+        raise ArgumentError, 'The input argument (attributes) must be a hash in `Gopad::ListDeadLetters200Response` initialize method'
       end
 
       # check to see if the attribute exists and convert string to symbol for hash key
       attributes = attributes.each_with_object({}) do |(k, v), h|
         unless self.class.attribute_map.key?(k.to_sym)
-          raise ArgumentError, "`#{k}` is not a valid attribute in `Gopad::RedirectAuthRequest`. Please check the name to make sure it's valid. List of attributes: " + self.class.attribute_map.keys.inspect
+          raise ArgumentError, "`#{k}` is not a valid attribute in `Gopad::ListDeadLetters200Response`. Please check the name to make sure it's valid. List of attributes: " + self.class.attribute_map.keys.inspect
         end
 
         h[k.to_sym] = v
       end
 
-      self.token = if attributes.key?(:token)
-                     attributes[:token]
+      self.total = if attributes.key?(:total)
+                     attributes[:total]
                    end
+
+      self.limit = if attributes.key?(:limit)
+                     attributes[:limit]
+                   end
+
+      self.offset = if attributes.key?(:offset)
+                      attributes[:offset]
+                    end
+
+      if attributes.key?(:dead_letters)
+        if (value = attributes[:dead_letters]).is_a?(Array)
+          self.dead_letters = value
+        end
+      else
+        self.dead_letters = nil
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -66,8 +88,20 @@ module Gopad
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = []
-      if @token.nil?
-        invalid_properties.push('invalid value for "token", token cannot be nil.')
+      if @total.nil?
+        invalid_properties.push('invalid value for "total", total cannot be nil.')
+      end
+
+      if @limit.nil?
+        invalid_properties.push('invalid value for "limit", limit cannot be nil.')
+      end
+
+      if @offset.nil?
+        invalid_properties.push('invalid value for "offset", offset cannot be nil.')
+      end
+
+      if @dead_letters.nil?
+        invalid_properties.push('invalid value for "dead_letters", dead_letters cannot be nil.')
       end
 
       invalid_properties
@@ -77,7 +111,10 @@ module Gopad
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
-      return false if @token.nil?
+      return false if @total.nil?
+      return false if @limit.nil?
+      return false if @offset.nil?
+      return false if @dead_letters.nil?
 
       true
     end
@@ -88,7 +125,10 @@ module Gopad
       return true if equal?(other)
 
       self.class == other.class &&
-        token == other.token
+        total == other.total &&
+        limit == other.limit &&
+        offset == other.offset &&
+        dead_letters == other.dead_letters
     end
 
     # @see the `==` method
@@ -100,7 +140,7 @@ module Gopad
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [token].hash
+      [total, limit, offset, dead_letters].hash
     end
 
     # Builds the object from hash

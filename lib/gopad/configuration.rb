@@ -246,13 +246,6 @@ module Gopad
             in: 'header',
             key: 'Authorization',
             value: "Bearer #{access_token_with_refresh}"
-          },
-        'Basic' =>
-          {
-            type: 'basic',
-            in: 'header',
-            key: 'Authorization',
-            value: basic_auth_token
           }
       }
     end

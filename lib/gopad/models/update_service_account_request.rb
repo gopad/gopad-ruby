@@ -12,14 +12,14 @@ require 'date'
 require 'time'
 
 module Gopad
-  class ListProviders200Response
-    attr_accessor :total, :providers
+  class UpdateServiceAccountRequest
+    attr_accessor :fullname, :active
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        total: :total,
-        providers: :providers
+        fullname: :fullname,
+        active: :active
       }
     end
 
@@ -31,8 +31,8 @@ module Gopad
     # Attribute type mapping.
     def self.openapi_types
       {
-        total: :Integer,
-        providers: :'Array<Provider>'
+        fullname: :String,
+        active: :Boolean
       }
     end
 
@@ -46,28 +46,24 @@ module Gopad
     # @param [Hash] attributes Model attributes in the form of hash
     def initialize(attributes = {})
       unless attributes.is_a?(Hash)
-        raise ArgumentError, 'The input argument (attributes) must be a hash in `Gopad::ListProviders200Response` initialize method'
+        raise ArgumentError, 'The input argument (attributes) must be a hash in `Gopad::UpdateServiceAccountRequest` initialize method'
       end
 
       # check to see if the attribute exists and convert string to symbol for hash key
       attributes = attributes.each_with_object({}) do |(k, v), h|
         unless self.class.attribute_map.key?(k.to_sym)
-          raise ArgumentError, "`#{k}` is not a valid attribute in `Gopad::ListProviders200Response`. Please check the name to make sure it's valid. List of attributes: " + self.class.attribute_map.keys.inspect
+          raise ArgumentError, "`#{k}` is not a valid attribute in `Gopad::UpdateServiceAccountRequest`. Please check the name to make sure it's valid. List of attributes: " + self.class.attribute_map.keys.inspect
         end
 
         h[k.to_sym] = v
       end
 
-      self.total = if attributes.key?(:total)
-                     attributes[:total]
-                   end
+      if attributes.key?(:fullname)
+        self.fullname = attributes[:fullname]
+      end
 
-      if attributes.key?(:providers)
-        if (value = attributes[:providers]).is_a?(Array)
-          self.providers = value
-        end
-      else
-        self.providers = nil
+      if attributes.key?(:active)
+        self.active = attributes[:active]
       end
     end
 
@@ -75,25 +71,13 @@ module Gopad
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
-      invalid_properties = []
-      if @total.nil?
-        invalid_properties.push('invalid value for "total", total cannot be nil.')
-      end
-
-      if @providers.nil?
-        invalid_properties.push('invalid value for "providers", providers cannot be nil.')
-      end
-
-      invalid_properties
+      []
     end
 
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
-      return false if @total.nil?
-      return false if @providers.nil?
-
       true
     end
 
@@ -103,8 +87,8 @@ module Gopad
       return true if equal?(other)
 
       self.class == other.class &&
-        total == other.total &&
-        providers == other.providers
+        fullname == other.fullname &&
+        active == other.active
     end
 
     # @see the `==` method
@@ -116,7 +100,7 @@ module Gopad
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [total, providers].hash
+      [fullname, active].hash
     end
 
     # Builds the object from hash
