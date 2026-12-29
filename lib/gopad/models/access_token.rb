@@ -12,14 +12,44 @@ require 'date'
 require 'time'
 
 module Gopad
-  class AuthToken
-    attr_accessor :token, :expires_at
+  # An access token without its secret
+  class AccessToken
+    # A ULID
+    attr_accessor :id
+
+    attr_accessor :name, :prefix, :scope, :expires_at, :last_used_at, :created_at
+
+    class EnumAttributeValidator
+      attr_reader :datatype, :allowable_values
+
+      def initialize(datatype, allowable_values)
+        @allowable_values = allowable_values.map do |value|
+          case datatype.to_s
+          when /Integer/i
+            value.to_i
+          when /Float/i
+            value.to_f
+          else
+            value
+          end
+        end
+      end
+
+      def valid?(value)
+        !value || allowable_values.include?(value)
+      end
+    end
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        token: :token,
-        expires_at: :expires_at
+        id: :id,
+        name: :name,
+        prefix: :prefix,
+        scope: :scope,
+        expires_at: :expires_at,
+        last_used_at: :last_used_at,
+        created_at: :created_at
       }
     end
 
@@ -31,15 +61,19 @@ module Gopad
     # Attribute type mapping.
     def self.openapi_types
       {
-        token: :String,
-        expires_at: :Time
+        id: :String,
+        name: :String,
+        prefix: :String,
+        scope: :String,
+        expires_at: :Time,
+        last_used_at: :Time,
+        created_at: :Time
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
-                :expires_at
               ])
     end
 
@@ -47,25 +81,45 @@ module Gopad
     # @param [Hash] attributes Model attributes in the form of hash
     def initialize(attributes = {})
       unless attributes.is_a?(Hash)
-        raise ArgumentError, 'The input argument (attributes) must be a hash in `Gopad::AuthToken` initialize method'
+        raise ArgumentError, 'The input argument (attributes) must be a hash in `Gopad::AccessToken` initialize method'
       end
 
       # check to see if the attribute exists and convert string to symbol for hash key
       attributes = attributes.each_with_object({}) do |(k, v), h|
         unless self.class.attribute_map.key?(k.to_sym)
-          raise ArgumentError, "`#{k}` is not a valid attribute in `Gopad::AuthToken`. Please check the name to make sure it's valid. List of attributes: " + self.class.attribute_map.keys.inspect
+          raise ArgumentError, "`#{k}` is not a valid attribute in `Gopad::AccessToken`. Please check the name to make sure it's valid. List of attributes: " + self.class.attribute_map.keys.inspect
         end
 
         h[k.to_sym] = v
       end
 
-      self.token = if attributes.key?(:token)
-                     attributes[:token]
+      self.id = if attributes.key?(:id)
+                  attributes[:id]
+                end
+
+      self.name = if attributes.key?(:name)
+                    attributes[:name]
+                  end
+
+      self.prefix = if attributes.key?(:prefix)
+                      attributes[:prefix]
+                    end
+
+      self.scope = if attributes.key?(:scope)
+                     attributes[:scope]
                    end
 
       if attributes.key?(:expires_at)
         self.expires_at = attributes[:expires_at]
       end
+
+      if attributes.key?(:last_used_at)
+        self.last_used_at = attributes[:last_used_at]
+      end
+
+      self.created_at = if attributes.key?(:created_at)
+                          attributes[:created_at]
+                        end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -73,8 +127,32 @@ module Gopad
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = []
-      if @token.nil?
-        invalid_properties.push('invalid value for "token", token cannot be nil.')
+      if @id.nil?
+        invalid_properties.push('invalid value for "id", id cannot be nil.')
+      end
+
+      if @id.to_s.length > 26
+        invalid_properties.push('invalid value for "id", the character length must be smaller than or equal to 26.')
+      end
+
+      if @id.to_s.length < 26
+        invalid_properties.push('invalid value for "id", the character length must be great than or equal to 26.')
+      end
+
+      if @name.nil?
+        invalid_properties.push('invalid value for "name", name cannot be nil.')
+      end
+
+      if @prefix.nil?
+        invalid_properties.push('invalid value for "prefix", prefix cannot be nil.')
+      end
+
+      if @scope.nil?
+        invalid_properties.push('invalid value for "scope", scope cannot be nil.')
+      end
+
+      if @created_at.nil?
+        invalid_properties.push('invalid value for "created_at", created_at cannot be nil.')
       end
 
       invalid_properties
@@ -84,9 +162,47 @@ module Gopad
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
-      return false if @token.nil?
+      return false if @id.nil?
+      return false if @id.to_s.length > 26
+      return false if @id.to_s.length < 26
+      return false if @name.nil?
+      return false if @prefix.nil?
+      return false if @scope.nil?
+
+      scope_validator = EnumAttributeValidator.new('String', %w[read write])
+      return false unless scope_validator.valid?(@scope)
+      return false if @created_at.nil?
 
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] id Value to be assigned
+    def id=(id)
+      if id.nil?
+        raise ArgumentError, 'id cannot be nil'
+      end
+
+      if id.to_s.length > 26
+        raise ArgumentError, 'invalid value for "id", the character length must be smaller than or equal to 26.'
+      end
+
+      if id.to_s.length < 26
+        raise ArgumentError, 'invalid value for "id", the character length must be great than or equal to 26.'
+      end
+
+      @id = id
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] scope Object to be assigned
+    def scope=(scope)
+      validator = EnumAttributeValidator.new('String', %w[read write])
+      unless validator.valid?(scope)
+        raise ArgumentError, "invalid value for \"scope\", must be one of #{validator.allowable_values}."
+      end
+
+      @scope = scope
     end
 
     # Checks equality by comparing each attribute.
@@ -95,8 +211,13 @@ module Gopad
       return true if equal?(other)
 
       self.class == other.class &&
-        token == other.token &&
-        expires_at == other.expires_at
+        id == other.id &&
+        name == other.name &&
+        prefix == other.prefix &&
+        scope == other.scope &&
+        expires_at == other.expires_at &&
+        last_used_at == other.last_used_at &&
+        created_at == other.created_at
     end
 
     # @see the `==` method
@@ -108,7 +229,7 @@ module Gopad
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [token, expires_at].hash
+      [id, name, prefix, scope, expires_at, last_used_at, created_at].hash
     end
 
     # Builds the object from hash

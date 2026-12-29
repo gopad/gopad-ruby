@@ -72,7 +72,7 @@ module Gopad
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'UserApi.attach_user_to_group',
@@ -139,7 +139,7 @@ module Gopad
       return_type = opts[:debug_return_type] || 'User'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'UserApi.create_user',
@@ -201,7 +201,7 @@ module Gopad
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'UserApi.delete_user',
@@ -274,7 +274,7 @@ module Gopad
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'UserApi.delete_user_from_group',
@@ -356,7 +356,7 @@ module Gopad
       return_type = opts[:debug_return_type] || 'ListUserGroups200Response'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'UserApi.list_user_groups',
@@ -431,7 +431,7 @@ module Gopad
       return_type = opts[:debug_return_type] || 'ListUsers200Response'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'UserApi.list_users',
@@ -504,7 +504,7 @@ module Gopad
       return_type = opts[:debug_return_type] || 'Notification'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'UserApi.permit_user_group',
@@ -566,7 +566,7 @@ module Gopad
       return_type = opts[:debug_return_type] || 'User'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'UserApi.show_user',
@@ -639,7 +639,7 @@ module Gopad
       return_type = opts[:debug_return_type] || 'User'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'UserApi.update_user',

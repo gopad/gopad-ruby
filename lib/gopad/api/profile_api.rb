@@ -18,6 +18,190 @@ module Gopad
       @api_client = api_client
     end
 
+    # Create an access token for the current user
+    # @param create_profile_token_request [CreateProfileTokenRequest] The access token to create
+    # @param [Hash] opts the optional parameters
+    # @return [AccessTokenCreated]
+    def create_profile_token(create_profile_token_request, opts = {})
+      data, _status_code, _headers = create_profile_token_with_http_info(create_profile_token_request, opts)
+      data
+    end
+
+    # Create an access token for the current user
+    # @param create_profile_token_request [CreateProfileTokenRequest] The access token to create
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(AccessTokenCreated, Integer, Hash)>] AccessTokenCreated data, response status code and response headers
+    def create_profile_token_with_http_info(create_profile_token_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ProfileApi.create_profile_token ...'
+      end
+      # verify the required parameter 'create_profile_token_request' is set
+      if @api_client.config.client_side_validation && create_profile_token_request.nil?
+        raise ArgumentError, "Missing the required parameter 'create_profile_token_request' when calling ProfileApi.create_profile_token"
+      end
+
+      # resource path
+      local_var_path = '/profile/tokens'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      unless content_type.nil?
+        header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_profile_token_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'AccessTokenCreated'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
+
+      new_options = opts.merge(
+        operation: :'ProfileApi.create_profile_token',
+        header_params: header_params,
+        query_params: query_params,
+        form_params: form_params,
+        body: post_body,
+        auth_names: auth_names,
+        return_type: return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ProfileApi#create_profile_token\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      [data, status_code, headers]
+    end
+
+    # Revoke an access token of the current user
+    # @param token_id [String] An access token identifier
+    # @param [Hash] opts the optional parameters
+    # @return [Notification]
+    def delete_profile_token(token_id, opts = {})
+      data, _status_code, _headers = delete_profile_token_with_http_info(token_id, opts)
+      data
+    end
+
+    # Revoke an access token of the current user
+    # @param token_id [String] An access token identifier
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(Notification, Integer, Hash)>] Notification data, response status code and response headers
+    def delete_profile_token_with_http_info(token_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ProfileApi.delete_profile_token ...'
+      end
+      # verify the required parameter 'token_id' is set
+      if @api_client.config.client_side_validation && token_id.nil?
+        raise ArgumentError, "Missing the required parameter 'token_id' when calling ProfileApi.delete_profile_token"
+      end
+
+      # resource path
+      local_var_path = '/profile/tokens/{token_id}'.sub('{' + 'token_id' + '}', CGI.escape(token_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Notification'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
+
+      new_options = opts.merge(
+        operation: :'ProfileApi.delete_profile_token',
+        header_params: header_params,
+        query_params: query_params,
+        form_params: form_params,
+        body: post_body,
+        auth_names: auth_names,
+        return_type: return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ProfileApi#delete_profile_token\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      [data, status_code, headers]
+    end
+
+    # Fetch the access tokens of the current user
+    # @param [Hash] opts the optional parameters
+    # @return [ListProfileTokens200Response]
+    def list_profile_tokens(opts = {})
+      data, _status_code, _headers = list_profile_tokens_with_http_info(opts)
+      data
+    end
+
+    # Fetch the access tokens of the current user
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListProfileTokens200Response, Integer, Hash)>] ListProfileTokens200Response data, response status code and response headers
+    def list_profile_tokens_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ProfileApi.list_profile_tokens ...'
+      end
+      # resource path
+      local_var_path = '/profile/tokens'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListProfileTokens200Response'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
+
+      new_options = opts.merge(
+        operation: :'ProfileApi.list_profile_tokens',
+        header_params: header_params,
+        query_params: query_params,
+        form_params: form_params,
+        body: post_body,
+        auth_names: auth_names,
+        return_type: return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ProfileApi#list_profile_tokens\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      [data, status_code, headers]
+    end
+
     # Fetch profile details of the personal account
     # @param [Hash] opts the optional parameters
     # @return [Profile]
@@ -54,7 +238,7 @@ module Gopad
       return_type = opts[:debug_return_type] || 'Profile'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'ProfileApi.show_profile',
@@ -69,61 +253,6 @@ module Gopad
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ProfileApi#show_profile\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      [data, status_code, headers]
-    end
-
-    # Retrieve an unlimited auth token
-    # @param [Hash] opts the optional parameters
-    # @return [AuthToken]
-    def token_profile(opts = {})
-      data, _status_code, _headers = token_profile_with_http_info(opts)
-      data
-    end
-
-    # Retrieve an unlimited auth token
-    # @param [Hash] opts the optional parameters
-    # @return [Array<(AuthToken, Integer, Hash)>] AuthToken data, response status code and response headers
-    def token_profile_with_http_info(opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: ProfileApi.token_profile ...'
-      end
-      # resource path
-      local_var_path = '/profile/token'
-
-      # query parameters
-      query_params = opts[:query_params] || {}
-
-      # header parameters
-      header_params = opts[:header_params] || {}
-      # HTTP header 'Accept' (if needed)
-      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
-
-      # form parameters
-      form_params = opts[:form_params] || {}
-
-      # http body (model)
-      post_body = opts[:debug_body]
-
-      # return_type
-      return_type = opts[:debug_return_type] || 'AuthToken'
-
-      # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
-
-      new_options = opts.merge(
-        operation: :'ProfileApi.token_profile',
-        header_params: header_params,
-        query_params: query_params,
-        form_params: form_params,
-        body: post_body,
-        auth_names: auth_names,
-        return_type: return_type
-      )
-
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: ProfileApi#token_profile\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       [data, status_code, headers]
     end
@@ -176,7 +305,7 @@ module Gopad
       return_type = opts[:debug_return_type] || 'Profile'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || %w[Basic Header Bearer]
+      auth_names = opts[:debug_auth_names] || %w[Header Bearer]
 
       new_options = opts.merge(
         operation: :'ProfileApi.update_profile',
